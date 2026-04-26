@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Create & Sell Your First eBook – Free Webinar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --lavender: #ede9fe;
+    --lavender-mid: #c4b5fd;
+    --violet: #7c3aed;
+    --violet-dark: #5b21b6;
+    --blush: #fce7f3;
+    --peach: #fef3c7;
+    --mint: #d1fae5;
+    --white: #ffffff;
+    --text-dark: #1e1b4b;
+    --text-body: #4c4775;
+    --text-muted: #7c73a0;
+    --border: #e5e0f8;
+    --shadow: 0 8px 40px rgba(124,58,237,0.10);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #faf9ff;
+    color: var(--text-body);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,249,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--violet-dark); font-weight:900; }
+  .nav-cta {
+    background: var(--violet); color:#fff; border:none; border-radius:50px;
+    padding:10px 28px; font-size:.9rem; font-weight:600; cursor:pointer;
+    transition: background .2s, transform .15s;
+    text-decoration:none;
+  }
+  .nav-cta:hover { background:var(--violet-dark); transform:translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #f5f3ff 0%, #fce7f3 50%, #fef3c7 100%);
+    min-height: 92vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 80px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(196,181,253,0.35) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-badge {
+    display:inline-block;
+    background: var(--violet); color:#fff;
+    border-radius:50px; padding:6px 20px; font-size:.8rem; font-weight:600;
+    letter-spacing:.08em; text-transform:uppercase; margin-bottom:24px;
+    animation: fadeUp .6s ease both;
+  }
+  .hero h1 {
+    font-family:'Playfair Display',serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height:1.2; color:var(--text-dark); font-weight:900;
+    max-width:820px; margin:0 auto 22px;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero h1 span { color:var(--violet); }
+  .hero p.sub {
+    font-size:1.15rem; color:var(--text-body); max-width:520px;
+    margin:0 auto 36px; line-height:1.7;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; animation: fadeUp .7s .3s ease both; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--violet), var(--violet-dark));
+    color:#fff; border:none; border-radius:50px;
+    padding:16px 42px; font-size:1.05rem; font-weight:700;
+    cursor:pointer; box-shadow: 0 8px 30px rgba(124,58,237,0.35);
+    transition: transform .2s, box-shadow .2s;
+    text-decoration:none; display:inline-block;
+  }
+  .btn-primary:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(124,58,237,0.4); }
+  .btn-ghost {
+    background:transparent; color:var(--violet); border:2px solid var(--lavender-mid);
+    border-radius:50px; padding:14px 32px; font-size:1rem; font-weight:600;
+    cursor:pointer; transition:.2s; text-decoration:none; display:inline-block;
+  }
+  .btn-ghost:hover { background:var(--lavender); }
+  .hero-trust {
+    margin-top:44px; display:flex; align-items:center; justify-content:center;
+    gap:20px; flex-wrap:wrap;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .trust-item { display:flex; align-items:center; gap:7px; font-size:.88rem; color:var(--text-muted); }
+  .trust-dot { width:8px;height:8px;border-radius:50%; background:var(--violet-dark); }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 90px 5%; }
+  .container { max-width:1100px; margin:0 auto; }
+  .section-tag {
+    display:inline-block; background:var(--lavender); color:var(--violet-dark);
+    border-radius:50px; padding:5px 18px; font-size:.78rem; font-weight:600;
+    letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px;
+  }
+  .section-title {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.8rem,3.5vw,2.8rem);
+    color:var(--text-dark); font-weight:900; line-height:1.25; margin-bottom:14px;
+  }
+  .section-sub { font-size:1rem; color:var(--text-muted); line-height:1.7; max-width:560px; }
+  .divider { width:48px; height:4px; background:var(--violet); border-radius:4px; margin:16px 0 38px; }
+
+  /* ── ABOUT ── */
+  .about { background:#fff; }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  .about-visual {
+    background: linear-gradient(135deg, var(--lavender), var(--blush));
+    border-radius:var(--radius); padding:40px;
+    display:flex; flex-direction:column; gap:20px;
+  }
+  .week-card {
+    background:#fff; border-radius:var(--radius-sm);
+    padding:18px 22px; display:flex; align-items:center; gap:16px;
+    box-shadow:var(--shadow);
+    transition: transform .2s;
+  }
+  .week-card:hover { transform:translateX(4px); }
+  .week-num {
+    width:44px;height:44px; border-radius:50%;
+    background: linear-gradient(135deg,var(--violet),var(--violet-dark));
+    color:#fff; font-weight:700; font-size:1rem;
+    display:flex;align-items:center;justify-content:center; flex-shrink:0;
+  }
+  .week-info h4 { color:var(--text-dark); font-size:.95rem; font-weight:600; }
+  .week-info p { color:var(--text-muted); font-size:.8rem; margin-top:2px; }
+
+  /* ── WHAT YOU'LL LEARN ── */
+  .learn { background: linear-gradient(135deg,#f5f3ff,#fce7f3); }
+  .learn-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:24px; margin-top:40px; }
+  .learn-card {
+    background:#fff; border-radius:var(--radius); padding:32px 26px;
+    box-shadow:var(--shadow); border:1px solid var(--border);
+    transition: transform .2s, box-shadow .2s;
+    position:relative; overflow:hidden;
+  }
+  .learn-card::before {
+    content:''; position:absolute; top:0;left:0;right:0; height:4px;
+    background:linear-gradient(90deg,var(--violet),var(--lavender-mid));
+  }
+  .learn-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(124,58,237,0.15); }
+  .learn-icon { font-size:2.2rem; margin-bottom:16px; }
+  .learn-card h3 { color:var(--text-dark); font-size:1.05rem; font-weight:700; margin-bottom:10px; }
+  .learn-card p { color:var(--text-muted); font-size:.88rem; line-height:1.6; }
+
+  /* ── WHO IT'S FOR ── */
+  .who { background:#fff; }
+  .who-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:40px; }
+  .who-card {
+    background: linear-gradient(135deg,var(--lavender),#fff);
+    border-radius:var(--radius); padding:40px 28px; text-align:center;
+    border:1px solid var(--border);
+    transition: transform .2s;
+  }
+  .who-card:hover { transform:translateY(-4px); }
+  .who-emoji { font-size:3rem; margin-bottom:16px; display:block; }
+  .who-card h3 { font-size:1.2rem; color:var(--text-dark); font-weight:700; margin-bottom:10px; }
+  .who-card p { color:var(--text-muted); font-size:.88rem; line-height:1.6; }
+
+  /* ── BENEFITS ── */
+  .benefits { background:linear-gradient(135deg,#1e1b4b,#4c1d95); color:#fff; }
+  .benefits .section-title { color:#fff; }
+  .benefits .section-tag { background:rgba(255,255,255,0.15); color:#c4b5fd; }
+  .benefits .divider { background:var(--lavender-mid); }
+  .benefits-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; margin-top:40px; }
+  .benefit-item {
+    background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12);
+    border-radius:var(--radius); padding:32px 26px;
+    transition: background .2s;
+  }
+  .benefit-item:hover { background:rgba(255,255,255,0.12); }
+  .benefit-icon { font-size:2rem; margin-bottom:14px; }
+  .benefit-item h3 { color:#e9d5ff; font-size:1.05rem; font-weight:700; margin-bottom:10px; }
+  .benefit-item p { color:#a5b4fc; font-size:.88rem; line-height:1.6; }
+
+  /* ── BONUS ── */
+  .bonus { background:#fff; }
+  .bonus-box {
+    background: linear-gradient(135deg,var(--lavender),var(--blush),var(--peach));
+    border-radius:var(--radius); padding:56px; text-align:center;
+    position:relative; overflow:hidden;
+    border:2px dashed var(--lavender-mid);
+  }
+  .bonus-box::before {
+    content:'🎁'; position:absolute; font-size:10rem;
+    right:-30px; top:-20px; opacity:.08; transform:rotate(-10deg);
+    pointer-events:none;
+  }
+  .bonus-tag {
+    display:inline-block; background:var(--violet); color:#fff;
+    border-radius:50px; padding:6px 20px; font-size:.8rem; font-weight:700;
+    letter-spacing:.08em; text-transform:uppercase; margin-bottom:20px;
+  }
+  .bonus-box h2 { font-family:'Playfair Display',serif; font-size:2rem; color:var(--text-dark); font-weight:900; margin-bottom:14px; }
+  .bonus-box p { color:var(--text-body); font-size:1rem; max-width:480px; margin:0 auto 28px; line-height:1.7; }
+  .bonus-list { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-bottom:36px; }
+  .bonus-pill {
+    background:#fff; border-radius:50px; padding:10px 22px;
+    font-size:.88rem; font-weight:600; color:var(--violet-dark);
+    box-shadow:0 4px 16px rgba(124,58,237,0.12);
+    display:flex; align-items:center; gap:8px;
+  }
+
+  /* ── SPEAKER ── */
+  .speaker { background:linear-gradient(135deg,#f5f3ff,#f9f5ff); }
+  .speaker-box {
+    display:flex; gap:56px; align-items:center;
+    background:#fff; border-radius:var(--radius); padding:48px;
+    box-shadow:var(--shadow); border:1px solid var(--border);
+  }
+  .speaker-avatar {
+    width:160px; height:160px; border-radius:50%; flex-shrink:0;
+    background:linear-gradient(135deg,var(--violet),var(--lavender-mid));
+    display:flex; align-items:center; justify-content:center;
+    font-size:4rem; box-shadow:0 8px 30px rgba(124,58,237,0.25);
+  }
+  .speaker-name { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--text-dark); font-weight:900; margin-bottom:6px; }
+  .speaker-role { color:var(--violet); font-weight:600; font-size:.9rem; margin-bottom:16px; }
+  .speaker-bio { color:var(--text-body); line-height:1.75; font-size:.95rem; }
+  .speaker-stats { display:flex; gap:32px; margin-top:24px; }
+  .stat-val { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--violet-dark); font-weight:900; }
+  .stat-lbl { font-size:.78rem; color:var(--text-muted); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background:#fff; }
+  .testi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; margin-top:40px; }
+  .testi-card {
+    background:var(--lavender); border-radius:var(--radius);
+    padding:32px 28px; border:1px solid var(--border);
+    transition:transform .2s;
+  }
+  .testi-card:hover { transform:translateY(-4px); }
+  .stars { color:#f59e0b; font-size:1.1rem; margin-bottom:14px; }
+  .testi-text { color:var(--text-dark); font-size:.95rem; line-height:1.7; margin-bottom:20px; font-style:italic; }
+  .testi-author { display:flex; align-items:center; gap:12px; }
+  .testi-pic {
+    width:44px; height:44px; border-radius:50%;
+    background:linear-gradient(135deg,var(--violet),var(--lavender-mid));
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.3rem;
+  }
+  .testi-name { font-weight:700; color:var(--text-dark); font-size:.9rem; }
+  .testi-loc { font-size:.78rem; color:var(--text-muted); }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    background:linear-gradient(135deg,var(--violet),#9333ea,#ec4899);
+    text-align:center; padding:100px 5%; color:#fff;
+    position:relative; overflow:hidden;
+  }
+  .final-cta::before {
+    content:''; position:absolute; inset:0;
+    background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events:none;
+  }
+  .final-cta .section-tag { background:rgba(255,255,255,0.2); color:#fff; }
+  .final-cta h2 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,3rem); font-weight:900; margin-bottom:14px; }
+  .final-cta p { font-size:1.05rem; opacity:.88; max-width:480px; margin:0 auto 36px; line-height:1.7; }
+  .seats-badge {
+    display:inline-block; background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.3); border-radius:50px;
+    padding:6px 20px; font-size:.85rem; margin-bottom:30px;
+  }
+  .btn-white {
+    background:#fff; color:var(--violet-dark); border:none; border-radius:50px;
+    padding:18px 52px; font-size:1.1rem; font-weight:800;
+    cursor:pointer; box-shadow:0 8px 30px rgba(0,0,0,0.2);
+    transition:transform .2s, box-shadow .2s;
+    text-decoration:none; display:inline-block;
+  }
+  .btn-white:hover { transform:translateY(-3px); box-shadow:0 16px 40px rgba(0,0,0,0.25); }
+  .guarantee { margin-top:20px; font-size:.85rem; opacity:.75; }
+
+  /* ── FOOTER ── */
+  footer {
+    background:var(--text-dark); color:rgba(255,255,255,0.7);
+    padding:56px 5% 36px;
+  }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+  .footer-brand { font-family:'Playfair Display',serif; font-size:1.4rem; color:#fff; font-weight:900; margin-bottom:12px; }
+  .footer-desc { font-size:.88rem; line-height:1.7; max-width:260px; }
+  .footer-heading { color:#fff; font-weight:700; font-size:.9rem; margin-bottom:16px; letter-spacing:.05em; text-transform:uppercase; }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .footer-links li a { color:rgba(255,255,255,0.6); text-decoration:none; font-size:.88rem; transition:.2s; }
+  .footer-links li a:hover { color:#c4b5fd; }
+  .social-links { display:flex; gap:12px; margin-top:16px; }
+  .social-btn {
+    width:38px;height:38px; border-radius:50%;
+    background:rgba(255,255,255,0.1); display:flex;align-items:center;justify-content:center;
+    font-size:1rem; text-decoration:none;
+    transition:.2s;
+  }
+  .social-btn:hover { background:var(--violet); }
+  .footer-bottom {
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding-top:28px; text-align:center; font-size:.82rem; color:rgba(255,255,255,0.4);
+  }
+
+  /* ── SCROLL FORM MODAL ── */
+  .modal-overlay {
+    position:fixed; inset:0; background:rgba(30,27,74,0.7);
+    z-index:999; display:none; align-items:center; justify-content:center;
+    backdrop-filter:blur(4px);
+  }
+  .modal-overlay.open { display:flex; }
+  .modal-box {
+    background:#fff; border-radius:var(--radius); padding:48px 40px;
+    max-width:460px; width:90%; text-align:center;
+    animation: popIn .35s cubic-bezier(.34,1.56,.64,1) both;
+    position:relative;
+  }
+  .modal-close {
+    position:absolute;top:18px;right:18px; background:var(--lavender);
+    border:none; border-radius:50%; width:34px;height:34px;
+    cursor:pointer; font-size:1.1rem; color:var(--violet-dark);
+  }
+  .modal-box h2 { font-family:'Playfair Display',serif; color:var(--text-dark); font-size:1.7rem; font-weight:900; margin-bottom:8px; }
+  .modal-box p { color:var(--text-muted); font-size:.9rem; margin-bottom:28px; }
+  .form-group { margin-bottom:16px; text-align:left; }
+  .form-group label { display:block; font-size:.82rem; font-weight:600; color:var(--text-dark); margin-bottom:6px; }
+  .form-group input, .form-group select {
+    width:100%; border:1.5px solid var(--border); border-radius:var(--radius-sm);
+    padding:12px 16px; font-size:.95rem; font-family:inherit;
+    color:var(--text-dark); outline:none; transition:.2s;
+    background:#faf9ff;
+  }
+  .form-group input:focus, .form-group select:focus { border-color:var(--violet); background:#fff; }
+  .form-submit {
+    width:100%; background:linear-gradient(135deg,var(--violet),var(--violet-dark));
+    color:#fff; border:none; border-radius:50px; padding:15px;
+    font-size:1rem; font-weight:700; cursor:pointer; margin-top:8px;
+    transition:opacity .2s;
+  }
+  .form-submit:hover { opacity:.9; }
+  .form-note { font-size:.78rem; color:var(--text-muted); margin-top:12px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes popIn {
+    from { opacity:0; transform:scale(.85); }
+    to   { opacity:1; transform:scale(1); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:768px){
+    .about-grid, .speaker-box { flex-direction:column; grid-template-columns:1fr; }
+    .who-grid { grid-template-columns:1fr; }
+    .footer-grid { grid-template-columns:1fr; gap:32px; }
+    .speaker-box { flex-direction:column; text-align:center; }
+    .speaker-stats { justify-content:center; }
+    .bonus-box { padding:36px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">📘 eBook Launchpad</div>
+  <a class="nav-cta" href="#" onclick="openModal()">Register Free →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="hero-badge">🎯 Free Webinar Series · Starts Soon</div>
+    <h1>Learn How to <span>Create & Sell</span> Your First eBook in Just 4 Weeks</h1>
+    <p class="sub">No experience needed – Step-by-step guidance for students, homemakers, and total beginners who want to earn online</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#" onclick="openModal()">🚀 Register Now – It's Free</a>
+      <a class="btn-ghost" href="#learn">See What You'll Learn ↓</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><div class="trust-dot"></div> 100% Free to Join</div>
+      <div class="trust-item"><div class="trust-dot"></div> Beginner-Friendly</div>
+      <div class="trust-item"><div class="trust-dot"></div> Hindi & English</div>
+      <div class="trust-item"><div class="trust-dot"></div> Free PDF Included</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag">About the Webinar</div>
+        <h2 class="section-title">A 4-Part Series That Takes You From Zero to Your First eBook Sale</h2>
+        <div class="divider"></div>
+        <p style="color:var(--text-body);line-height:1.8;margin-bottom:18px;">
+          This is not just another webinar. It's a structured, 4-week journey designed specifically for beginners in India who want to create a real income source from home — without any technical background or prior experience.
+        </p>
+        <p style="color:var(--text-body);line-height:1.8;">
+          Each week builds on the last, so by the end you'll have a published eBook ready to sell online.
+        </p>
+      </div>
+      <div class="about-visual">
+        <div class="week-card">
+          <div class="week-num">1</div>
+          <div class="week-info">
+            <h4>Week 1 – Learn the Basics</h4>
+            <p>Understanding eBooks, market research & ideas</p>
+          </div>
+        </div>
+        <div class="week-card">
+          <div class="week-num">2</div>
+          <div class="week-info">
+            <h4>Week 2 – Create Your eBook</h4>
+            <p>Write & design using free AI tools & Canva</p>
+          </div>
+        </div>
+        <div class="week-card">
+          <div class="week-num">3</div>
+          <div class="week-info">
+            <h4>Week 3 – Publish It Online</h4>
+            <p>List on Amazon KDP, Gumroad & more</p>
+          </div>
+        </div>
+        <div class="week-card">
+          <div class="week-num">4</div>
+          <div class="week-info">
+            <h4>Week 4 – Sell & Earn</h4>
+            <p>Marketing strategies to make your first sale</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU'LL LEARN -->
+<section class="learn" id="learn">
+  <div class="container" style="text-align:center;">
+    <div class="section-tag">What You'll Learn</div>
+    <h2 class="section-title">Practical Skills You'll Walk Away With</h2>
+    <div class="divider" style="margin:16px auto 38px;"></div>
+    <div class="learn-grid">
+      <div class="learn-card">
+        <div class="learn-icon">💡</div>
+        <h3>Find a Profitable Idea</h3>
+        <p>Discover niches that actually sell and pick a topic you can write about confidently — even as a beginner.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">🤖</div>
+        <h3>Create with AI Tools</h3>
+        <p>Use ChatGPT, Canva, and other free tools to write and design a professional eBook fast — no writing degree needed.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">📤</div>
+        <h3>Publish Your eBook</h3>
+        <p>Step-by-step guide to publishing on Amazon KDP, Instamojo, and Gumroad — in just one day.</p>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">💰</div>
+        <h3>Sell & Earn Online</h3>
+        <p>Learn beginner marketing strategies using WhatsApp, Instagram, and free platforms to get your first sale.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="who">
+  <div class="container" style="text-align:center;">
+    <div class="section-tag">Who This Is For</div>
+    <h2 class="section-title">Made for People Just Like You</h2>
+    <div class="divider" style="margin:16px auto 38px;"></div>
+    <div class="who-grid">
+      <div class="who-card">
+        <span class="who-emoji">🎓</span>
+        <h3>Students</h3>
+        <p>Whether you're in college or just graduated, this is the perfect way to build a side income while studying. No investment required.</p>
+      </div>
+      <div class="who-card">
+        <span class="who-emoji">🏠</span>
+        <h3>Homemakers</h3>
+        <p>Work from home on your own schedule. Learn how to turn your knowledge and skills into a real income source.</p>
+      </div>
+      <div class="who-card">
+        <span class="who-emoji">🌱</span>
+        <h3>Complete Beginners</h3>
+        <p>No experience with tech, writing, or business? No problem. This is designed from the very first step just for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-tag">Why Join</div>
+      <h2 class="section-title">What You'll Gain from This Webinar</h2>
+      <div class="divider" style="margin:16px auto 38px;background:var(--lavender-mid);"></div>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <div class="benefit-icon">📈</div>
+        <h3>Start Earning Online</h3>
+        <p>Build a real passive income stream that earns while you sleep. Your eBook works for you 24/7.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🛠️</div>
+        <h3>Learn Digital Skills</h3>
+        <p>Master tools like Canva, ChatGPT, and publishing platforms — skills in high demand today.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🗺️</div>
+        <h3>Step-by-Step Guidance</h3>
+        <p>No confusion. No skipped steps. We walk you through everything from idea to your first rupee earned.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🤝</div>
+        <h3>Community Support</h3>
+        <p>Join a group of learners just like you. Ask questions, share progress, and grow together.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🇮🇳</div>
+        <h3>Made for India</h3>
+        <p>Strategies, platforms, and payment methods suited for the Indian market — covering ₹ payouts.</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">🎁</div>
+        <h3>Free Bonus Materials</h3>
+        <p>Get exclusive PDFs, checklists, and templates you can use immediately — valued at ₹999, free for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="bonus">
+  <div class="container">
+    <div class="bonus-box">
+      <div class="bonus-tag">🎁 Free Bonus – Worth ₹999</div>
+      <h2>eBook Starter Guide PDF</h2>
+      <p>Register now and instantly get your free beginner's guide and checklist — everything you need before the webinar even starts.</p>
+      <div class="bonus-list">
+        <div class="bonus-pill">✅ eBook Idea Generator Checklist</div>
+        <div class="bonus-pill">✅ AI Prompt Templates</div>
+        <div class="bonus-pill">✅ Publishing Platform Guide</div>
+        <div class="bonus-pill">✅ Pricing Strategy Sheet</div>
+        <div class="bonus-pill">✅ Instagram Marketing Swipe File</div>
+      </div>
+      <a class="btn-primary" href="#" onclick="openModal()">Claim Free Bonus + Register Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKER -->
+<section class="speaker">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:40px;">
+      <div class="section-tag">Your Coach</div>
+      <h2 class="section-title">Meet Your Instructor</h2>
+      <div class="divider" style="margin:16px auto;"></div>
+    </div>
+    <div class="speaker-box">
+      <div class="speaker-avatar">👩‍💻</div>
+      <div>
+        <div class="speaker-name">Priya Sharma</div>
+        <div class="speaker-role">Digital Skills Coach & Self-Published Author</div>
+        <p class="speaker-bio">
+          Priya started her online journey from a small town with no connections and no prior experience. Today she has helped over 3,000+ beginners across India start their online earning journey — from homemakers in Rajasthan to students in Chennai. She believes that anyone with the right guidance can build a meaningful income online, and this webinar is her way of giving you that exact guidance.
+        </p>
+        <div class="speaker-stats">
+          <div>
+            <div class="stat-val">3,000+</div>
+            <div class="stat-lbl">Students Trained</div>
+          </div>
+          <div>
+            <div class="stat-val">5 yrs</div>
+            <div class="stat-lbl">Teaching Experience</div>
+          </div>
+          <div>
+            <div class="stat-val">12+</div>
+            <div class="stat-lbl">eBooks Published</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container" style="text-align:center;">
+    <div class="section-tag">Student Love</div>
+    <h2 class="section-title">What Our Students Are Saying</h2>
+    <div class="divider" style="margin:16px auto 38px;"></div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"I am a homemaker with zero tech knowledge. After attending this webinar, I published my first eBook and made ₹4,200 in the first month. I can't believe how simple it actually is!"</p>
+        <div class="testi-author">
+          <div class="testi-pic">👩</div>
+          <div>
+            <div class="testi-name">Anjali Verma</div>
+            <div class="testi-loc">Homemaker · Jaipur, Rajasthan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"As a final year student, I needed extra income. This webinar gave me a full roadmap. I published in 3 weeks and already have 47 sales on Gumroad. Highly recommend!"</p>
+        <div class="testi-author">
+          <div class="testi-pic">👨‍🎓</div>
+          <div>
+            <div class="testi-name">Rohan Mehta</div>
+            <div class="testi-loc">Engineering Student · Pune, Maharashtra</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Priya explains everything so clearly. The free PDF checklist alone was worth it. I now have a passive income source that I manage from my phone. Life-changing!"</p>
+        <div class="testi-author">
+          <div class="testi-pic">👩‍💼</div>
+          <div>
+            <div class="testi-name">Sunita Pillai</div>
+            <div class="testi-loc">Part-time Worker · Kochi, Kerala</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="section-tag">Join Us Now</div>
+    <div class="seats-badge">🔴 Only 200 Seats Available – Filling Fast!</div>
+    <h2>Register Now – Start Your eBook Journey Today</h2>
+    <p>This is your chance to learn a real, practical skill that can earn you money — completely free of charge.</p>
+    <a class="btn-white" href="#" onclick="openModal()">🚀 Yes, I Want to Join for Free!</a>
+    <div class="guarantee">🔒 100% Free · No Credit Card Required · Instant Confirmation</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">📘 eBook Launchpad</div>
+        <p class="footer-desc">Helping beginners across India turn their knowledge into a real online income — one eBook at a time.</p>
+        <div class="social-links">
+          <a class="social-btn" href="#" title="Instagram">📸</a>
+          <a class="social-btn" href="#" title="YouTube">▶️</a>
+          <a class="social-btn" href="#" title="WhatsApp">💬</a>
+          <a class="social-btn" href="#" title="Telegram">✈️</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#">About the Webinar</a></li>
+          <li><a href="#">What You'll Learn</a></li>
+          <li><a href="#">Free Bonus</a></li>
+          <li><a href="#">Meet the Coach</a></li>
+          <li><a href="#" onclick="openModal()">Register Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact Us</div>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@ebooklaunchpad.in">📧 hello@ebooklaunchpad.in</a></li>
+          <li><a href="#">📱 WhatsApp Support</a></li>
+          <li><a href="#">📍 India (Online Webinar)</a></li>
+          <li><a href="#">🔒 Privacy Policy</a></li>
+          <li><a href="#">📄 Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 eBook Launchpad · All Rights Reserved · Made with ❤️ in India
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL REGISTRATION FORM -->
+<div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div style="font-size:2.5rem;margin-bottom:10px;">🎉</div>
+    <h2>Claim Your Free Spot!</h2>
+    <p>Fill in your details and get instant access + your free PDF bonus.</p>
+    <div class="form-group">
+      <label>Your Full Name</label>
+      <input type="text" placeholder="e.g. Anjali Sharma" />
+    </div>
+    <div class="form-group">
+      <label>WhatsApp Number</label>
+      <input type="tel" placeholder="e.g. 9876543210" />
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="e.g. you@gmail.com" />
+    </div>
+    <div class="form-group">
+      <label>I Am A…</label>
+      <select>
+        <option value="">Select your category</option>
+        <option>Student</option>
+        <option>Homemaker</option>
+        <option>Working Professional</option>
+        <option>Beginner / Other</option>
+      </select>
+    </div>
+    <button class="form-submit" onclick="handleSubmit()">Register Now & Get Free PDF 🚀</button>
+    <p class="form-note">🔒 Your info is 100% safe. No spam, ever. Unsubscribe anytime.</p>
+  </div>
+</div>
+
+<script>
+  function openModal(){ document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModal(){ document.getElementById('modal').classList.remove('open'); document.body.style.overflow=''; }
+  function handleOverlayClick(e){ if(e.target===document.getElementById('modal')) closeModal(); }
+  function handleSubmit(){
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✅ Registered! Check your WhatsApp…';
+    btn.style.background = 'linear-gradient(135deg,#059669,#065f46)';
+    btn.disabled = true;
+    setTimeout(closeModal, 2800);
+  }
+  // Smooth scroll
+  document.querySelectorAll('a[href="#learn"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('learn').scrollIntoView({behavior:'smooth'});
+    });
+  });
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.style.opacity=1; e.target.style.transform='translateY(0)'; } });
+  }, { threshold:.1 });
+  document.querySelectorAll('.learn-card,.who-card,.benefit-item,.testi-card,.week-card').forEach(el => {
+    el.style.opacity=0; el.style.transform='translateY(24px)';
+    el.style.transition='opacity .55s ease, transform .55s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
